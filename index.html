@@ -1,559 +1,139 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Vanshita Jamgade | Data & AI Portfolio</title>
-
-    <style>
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: Arial, sans-serif;
-            background: #080b12;
-            color: #f5f5f5;
-            line-height: 1.6;
-        }
-
-        /* NAVBAR */
-
-        nav {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            padding: 18px 8%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: rgba(8, 11, 18, 0.85);
-            backdrop-filter: blur(12px);
-            z-index: 1000;
-        }
-
-        .logo {
-            font-size: 22px;
-            font-weight: bold;
-            color: #ffffff;
-        }
-
-        .logo span {
-            color: #7c5cff;
-        }
-
-        nav a {
-            color: #bbb;
-            text-decoration: none;
-            margin-left: 25px;
-            font-size: 14px;
-            transition: 0.3s;
-        }
-
-        nav a:hover {
-            color: #ffffff;
-        }
-
-        /* HERO */
-
-        .hero {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 100px 20px 60px;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .hero::before {
-            content: "";
-            position: absolute;
-            width: 450px;
-            height: 450px;
-            background: #5c4cff;
-            filter: blur(150px);
-            opacity: 0.25;
-            top: 10%;
-            left: 50%;
-            transform: translateX(-50%);
-        }
-
-        .hero-content {
-            position: relative;
-            max-width: 800px;
-        }
-
-        .tag {
-            display: inline-block;
-            padding: 8px 16px;
-            border: 1px solid #333;
-            border-radius: 30px;
-            color: #aaa;
-            font-size: 13px;
-            margin-bottom: 25px;
-            background: rgba(255,255,255,0.03);
-        }
-
-        .hero h1 {
-            font-size: clamp(45px, 8vw, 80px);
-            line-height: 1.05;
-            margin-bottom: 20px;
-        }
-
-        .gradient {
-            background: linear-gradient(90deg, #7c5cff, #c46cff);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .hero p {
-            color: #aaa;
-            font-size: 18px;
-            max-width: 650px;
-            margin: auto;
-        }
-
-        .buttons {
-            margin-top: 30px;
-        }
-
-        .btn {
-            display: inline-block;
-            padding: 12px 22px;
-            border-radius: 8px;
-            text-decoration: none;
-            margin: 5px;
-            transition: 0.3s;
-            font-size: 14px;
-        }
-
-        .primary {
-            background: #7c5cff;
-            color: white;
-        }
-
-        .primary:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 30px rgba(124,92,255,0.3);
-        }
-
-        .secondary {
-            border: 1px solid #333;
-            color: white;
-        }
-
-        .secondary:hover {
-            border-color: #7c5cff;
-        }
-
-        /* SECTIONS */
-
-        section {
-            padding: 100px 8%;
-            max-width: 1200px;
-            margin: auto;
-        }
-
-        .section-title {
-            font-size: 35px;
-            margin-bottom: 15px;
-        }
-
-        .section-subtitle {
-            color: #888;
-            margin-bottom: 40px;
-        }
-
-        /* ABOUT */
-
-        .about {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 40px;
-        }
-
-        .about-card {
-            background: #10141d;
-            border: 1px solid #202633;
-            padding: 30px;
-            border-radius: 15px;
-        }
-
-        .about-card p {
-            color: #aaa;
-        }
-
-        /* SKILLS */
-
-        .skills {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-        }
-
-        .skill {
-            padding: 10px 16px;
-            border: 1px solid #292f3b;
-            border-radius: 30px;
-            color: #bbb;
-            background: #10141d;
-            transition: 0.3s;
-        }
-
-        .skill:hover {
-            transform: translateY(-3px);
-            border-color: #7c5cff;
-            color: white;
-        }
-
-        /* PROJECT */
-
-        .project {
-            background: #10141d;
-            border: 1px solid #202633;
-            padding: 30px;
-            border-radius: 18px;
-            transition: 0.3s;
-        }
-
-        .project:hover {
-            transform: translateY(-5px);
-            border-color: #7c5cff;
-        }
-
-        .project-number {
-            color: #7c5cff;
-            font-size: 13px;
-            margin-bottom: 15px;
-        }
-
-        .project h3 {
-            font-size: 24px;
-            margin-bottom: 15px;
-        }
-
-        .project p {
-            color: #999;
-            margin-bottom: 20px;
-        }
-
-        .tech {
-            color: #777;
-            font-size: 13px;
-            margin-bottom: 20px;
-        }
-
-        /* CONTACT */
-
-        .contact {
-            text-align: center;
-        }
-
-        .contact p {
-            color: #999;
-            margin-bottom: 25px;
-        }
-
-        /* FOOTER */
-
-        footer {
-            text-align: center;
-            padding: 30px;
-            border-top: 1px solid #202633;
-            color: #666;
-            font-size: 13px;
-        }
-
-        /* MOBILE */
-
-        @media (max-width: 700px) {
-
-            nav {
-                padding: 15px 5%;
-            }
-
-            nav div:last-child {
-                display: none;
-            }
-
-            section {
-                padding: 80px 6%;
-            }
-
-            .about {
-                grid-template-columns: 1fr;
-            }
-
-            .hero h1 {
-                font-size: 48px;
-            }
-
-        }
-
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vanshita Jamgade | Portfolio</title>
+  <meta name="description" content="Vanshita Jamgade - BCA Student and Aspiring Data Analyst">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+    body{font-family:'DM Sans',sans-serif;background:#f8f7fc;color:#29243b;line-height:1.7}
+    a{text-decoration:none;color:inherit}
+    .layout{max-width:1150px;margin:45px auto;padding:0 22px;display:grid;grid-template-columns:290px 1fr;gap:28px}
+    aside{background:#fff;border:1px solid #eee9f6;border-radius:22px;padding:30px 23px;height:max-content;position:sticky;top:25px;text-align:center}
+    .avatar{width:125px;height:125px;border-radius:50%;background:#eee8fb;margin:0 auto 18px;display:grid;place-items:center;color:#7454ad;font-size:48px;font-weight:700}
+    h1,h2,h3{color:#302747}
+    h1{font-family:'Playfair Display',serif;font-size:28px;line-height:1.3}
+    .role{color:#8665b9;margin:8px 0 20px;font-weight:600}
+    .contact{font-size:13px;color:#716b7e;margin:20px 0;overflow-wrap:anywhere}
+    .social{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+    .social a,.btn{background:#7656a8;color:white;padding:10px 16px;border-radius:9px;font-size:13px;font-weight:600}
+    .social a:hover,.btn:hover{background:#533782}
+    nav{background:white;border:1px solid #eee9f6;padding:15px 20px;border-radius:15px;display:flex;gap:20px;flex-wrap:wrap;margin-bottom:25px}
+    nav a{font-size:13px;font-weight:600;color:#655b77}
+    nav a:hover{color:#8b64c5}
+    section{background:#fff;border:1px solid #eee9f6;border-radius:20px;padding:30px;margin-bottom:22px;scroll-margin-top:20px}
+    .eyebrow{color:#926dc1;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:2px}
+    h2{font-family:'Playfair Display',serif;font-size:27px;margin:5px 0 18px}
+    p{color:#716b7e;font-size:14px}
+    .intro{font-size:17px;color:#554b68;margin:15px 0}
+    .tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+    .tags span{background:#f1ebfa;color:#7454a5;padding:8px 13px;border-radius:8px;font-size:12px;font-weight:600}
+    .item{padding:15px 0;border-bottom:1px solid #eeeaf3}
+    .item:last-child{border:0}
+    .item h3{font-size:16px;margin-bottom:4px}
+    .date{font-size:12px;color:#9474bd;font-weight:600}
+    .project{background:#faf9fd;border:1px solid #eee9f6;border-radius:13px;padding:19px;margin-top:14px}
+    .project h3{margin-bottom:8px}
+    .project a{display:inline-block;color:#805bb5;font-size:13px;font-weight:700;margin-top:12px}
+    .footer{text-align:center;padding:20px;color:#91899d;font-size:12px}
+    @media(max-width:800px){.layout{grid-template-columns:1fr;margin:20px auto}aside{position:static}nav{justify-content:center}section{padding:23px}}
+  </style>
 </head>
-
 <body>
-
-<!-- NAVIGATION -->
-
-<nav>
-
-    <div class="logo">
-        V<span>.</span>J
-    </div>
-
-    <div>
-        <a href="#about">About</a>
-        <a href="#skills">Skills</a>
-        <a href="#projects">Projects</a>
-        <a href="#contact">Contact</a>
-    </div>
-
-</nav>
-
-
-<!-- HERO -->
-
-<div class="hero">
-
-    <div class="hero-content">
-
-        <div class="tag">
-            BCA Student • Data & AI Enthusiast
-        </div>
-
-        <h1>
-            Hi, I'm <span class="gradient">Vanshita.</span>
-        </h1>
-
-        <p>
-            I explore data, build practical projects,
-            and turn raw information into meaningful insights.
-        </p>
-
-        <div class="buttons">
-
-            <a class="btn primary"
-               href="#projects">
-                View My Work
-            </a>
-
-            <a class="btn secondary"
-               href="#contact">
-                Let's Connect
-            </a>
-
-        </div>
-
-    </div>
-
-</div>
-
-
-<!-- ABOUT -->
-
-<section id="about">
-
-    <h2 class="section-title">
-        About Me
-    </h2>
-
-    <p class="section-subtitle">
-        A little bit about what I'm learning and building.
-    </p>
-
-    <div class="about">
-
-        <div class="about-card">
-
-            <h3>Who I am</h3>
-
-            <br>
-
-            <p>
-                I'm currently pursuing my BCA and developing
-                my skills in Data Analytics, Python, SQL and
-                AI/ML.
-            </p>
-
-            <br>
-
-            <p>
-                I enjoy learning by building projects and
-                working with real-world datasets.
-            </p>
-
-        </div>
-
-
-        <div class="about-card">
-
-            <h3>What I'm exploring</h3>
-
-            <br>
-
-            <p>
-                📊 Data Analytics
-            </p>
-
-            <p>
-                🤖 Machine Learning
-            </p>
-
-            <p>
-                🐍 Python
-            </p>
-
-            <p>
-                🗄️ SQL
-            </p>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- SKILLS -->
-
-<section id="skills">
-
-    <h2 class="section-title">
-        Skills
-    </h2>
-
-    <p class="section-subtitle">
-        Technologies and tools I'm currently working with.
-    </p>
-
-    <div class="skills">
-
-        <div class="skill">Python</div>
-        <div class="skill">SQL</div>
-        <div class="skill">Pandas</div>
-        <div class="skill">NumPy</div>
-        <div class="skill">Scikit-learn</div>
-        <div class="skill">Matplotlib</div>
-        <div class="skill">Seaborn</div>
-        <div class="skill">Data Analysis</div>
-        <div class="skill">Machine Learning</div>
-        <div class="skill">Jupyter Notebook</div>
-
-    </div>
-
-</section>
-
-
-<!-- PROJECTS -->
-
-<section id="projects">
-
-    <h2 class="section-title">
-        Featured Project
-    </h2>
-
-    <p class="section-subtitle">
-        A project I've recently worked on.
-    </p>
-
-
-    <div class="project">
-
-        <div class="project-number">
-            PROJECT 01
-        </div>
-
-        <h3>
-            Consumer Behavior Segmentation
-        </h3>
-
-        <p>
-            Analyzed 10,000 customer records and applied
-            K-Means clustering to identify meaningful
-            customer segments based on income, loyalty,
-            satisfaction and spending behavior.
-        </p>
-
-        <div class="tech">
-            Python · Pandas · Scikit-learn · K-Means ·
-            Matplotlib · Seaborn
-        </div>
-
-        <a
-            class="btn primary"
-            href="https://github.com/jamgadevanshita-del/consumer-behavior-customer-segmentation"
-            target="_blank">
-
-            View on GitHub →
-
-        </a>
-
-    </div>
-
-</section>
-
-
-<!-- CONTACT -->
-
-<section id="contact">
-
+<div class="layout">
+  <aside>
+    <div class="avatar">VJ</div>
+    <h1>Vanshita Jamgade</h1>
+    <div class="role">Aspiring Data Analyst</div>
+    <p>BCA Student | AI & Data Science Learner</p>
     <div class="contact">
-
-        <h2 class="section-title">
-            Let's Connect
-        </h2>
-
-        <p>
-            Interested in data, technology or collaboration?
-            Feel free to connect with me.
-        </p>
-
-        <a
-            class="btn primary"
-            href="mailto:jamgadevanshita@gmail.com">
-
-            Email Me
-
-        </a>
-
-        <a
-            class="btn secondary"
-            href="https://www.linkedin.com/in/vanshita-jamgade-59ba51332/"
-           >
-
-            LinkedIn
-
-        </a>
-
-        <a
-            class="btn secondary"
-            href="https://github.com/jamgadevanshita-del"
-          >
-
-            GitHub
-
-        </a>
-
+      <p>Nagpur, Maharashtra, India</p>
+      <p>jamgadevanshita@gmail.com</p>
     </div>
+    <div class="social">
+      <a href="https://github.com/jamgadevanshita-del" target="_blank">GitHub</a>
+      <a href="https://linkedin.com/in/vanshita-jamgade-59ba51332" target="_blank">LinkedIn</a>
+    </div>
+  </aside>
 
-</section>
+  <main>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#education">Education</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
 
+    <section id="about">
+      <div class="eyebrow">Introduction</div>
+      <h2>About Me</h2>
+      <p class="intro">Hello! I'm Vanshita, a BCA student passionate about data analytics, technology and problem-solving.</p>
+      <p>I am developing my skills in Python, SQL, Excel and Artificial Intelligence. I enjoy exploring data, learning new technologies and building practical projects. I am looking forward to opportunities where I can learn, contribute and grow.</p>
+    </section>
 
-<footer>
+    <section id="education">
+      <div class="eyebrow">My Background</div>
+      <h2>Education</h2>
+      <div class="item">
+        <h3>Bachelor of Computer Applications (BCA)</h3>
+        <p>Sadabai Raisoni Women's College, Nagpur</p>
+        <span class="date">2024 – Present</span>
+      </div>
+      <div class="item">
+        <h3>AI & Data Science Programme</h3>
+        <p>Intellipaat</p>
+        <span class="date">Ongoing</span>
+      </div>
+      <div class="item">
+        <h3>Higher Secondary Education</h3>
+        <p>St. Paul Junior College</p>
+        <span class="date">2022 – 2024</span>
+      </div>
+    </section>
 
-    © 2026 Vanshita Jamgade · Built with HTML & CSS
+    <section id="skills">
+      <div class="eyebrow">What I Work With</div>
+      <h2>Skills</h2>
+      <div class="tags">
+        <span>Python</span><span>SQL</span><span>MySQL</span>
+        <span>Microsoft Excel</span><span>Pandas</span><span>NumPy</span>
+        <span>Scikit-learn</span><span>Matplotlib</span>
+        <span>HTML</span><span>CSS</span><span>Jupyter Notebook</span>
+      </div>
+    </section>
 
-</footer>
+    <section id="projects">
+      <div class="eyebrow">Selected Work</div>
+      <h2>Projects</h2>
+      <div class="project">
+        <h3>Customer Segmentation Analysis</h3>
+        <p>Analyzed customer data using Python and K-Means clustering to identify customer groups based on purchasing behaviour and demographic patterns.</p>
+        <div class="tags"><span>Python</span><span>Pandas</span><span>Scikit-learn</span><span>K-Means</span></div>
+        <a href="https://github.com/jamgadevanshita-del/consumer-behavior-customer-segmentation" target="_blank">View Project →</a>
+      </div>
+      <div class="project">
+        <h3>Stylish Wardrobe Website</h3>
+        <p>A practice website project created to explore web design and front-end development.</p>
+        <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+      </div>
+    </section>
 
+    <section id="contact">
+      <div class="eyebrow">Get In Touch</div>
+      <h2>Let's Connect</h2>
+      <p>I'm open to learning opportunities, internships and collaborations in data analytics and technology.</p>
+      <div style="margin-top:20px">
+        <a class="btn" href="mailto:jamgadevanshita@gmail.com">Email Me</a>
+      </div>
+    </section>
 
+    <div class="footer">© 2026 Vanshita Jamgade. All rights reserved.</div>
+  </main>
+</div>
 </body>
 </html>
