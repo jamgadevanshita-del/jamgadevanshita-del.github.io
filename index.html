@@ -4,183 +4,657 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Vanshita Jamgade | Portfolio</title>
-  <meta name="description" content="Vanshita Jamgade - BCA Student and Aspiring Data Analyst">
+  <meta name="description" content="Vanshita Jamgade - BCA Student and Aspiring Data Science Student">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
   <style>
-    *{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
-    body{font-family:'DM Sans',sans-serif;background:#f8f7fc;color:#29243b;line-height:1.7}
-    a{text-decoration:none;color:inherit}
-    .layout{max-width:1150px;margin:45px auto;padding:0 22px;display:grid;grid-template-columns:290px 1fr;gap:28px}
-    aside{background:#fff;border:1px solid #eee9f6;border-radius:22px;padding:30px 23px;height:max-content;position:sticky;top:25px;text-align:center}
-    .avatar{width:125px;height:125px;border-radius:50%;background:#eee8fb;margin:0 auto 18px;display:grid;place-items:center;color:#7454ad;font-size:48px;font-weight:700}
-    h1,h2,h3{color:#302747}
-    h1{font-family:'Playfair Display',serif;font-size:28px;line-height:1.3}
-   .role{
-  color:#00D9FF;
-  margin:8px 0 20px;
-  font-weight:700;
-  font-size:19px;
-  min-height:32px;
+    :root {
+      --bg: #050914;
+      --surface: #0c1424;
+      --surface-2: #101d32;
+      --text: #f4f8ff;
+      --muted: #a8b6ca;
+      --blue: #287bff;
+      --cyan: #00d9ff;
+      --border: rgba(89, 153, 255, .20);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "DM Sans", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 78% 24%, rgba(0,217,255,.10), transparent 28%),
+        radial-gradient(circle at 10% 10%, rgba(40,123,255,.13), transparent 30%),
+        var(--bg);
+      line-height: 1.7;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1120px, 90%);
+      margin: auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(5,9,20,.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      font: 700 25px "Space Grotesk", sans-serif;
+      letter-spacing: -1px;
+    }
+
+    .logo span {
+      color: var(--cyan);
+    }
+
+    .navlinks {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+    }
+
+    .navlinks a {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      transition: .2s;
+    }
+
+    .navlinks a:hover {
+      color: var(--cyan);
+    }
+
+    /* HERO SECTION */
+
+    .hero {
+      min-height: 650px;
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      align-items: center;
+      gap: 48px;
+      padding: 65px 0 55px;
+    }
+
+    .eyebrow {
+      color: var(--cyan);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 3px;
+    }
+
+    h1 {
+      font: 700 clamp(42px, 6vw, 72px)/1.08 "Space Grotesk", sans-serif;
+      letter-spacing: -2px;
+      margin: 17px 0 12px;
+    }
+
+    h1 span {
+      color: var(--blue);
+    }
+
+    .role {
+      min-height: 42px;
+      color: var(--cyan);
+      font: 700 clamp(20px, 2.5vw, 26px) "Space Grotesk", sans-serif;
+    }
+
+    .cursor {
+      color: var(--blue);
+      animation: blink .75s steps(1) infinite;
+    }
+
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+
+    .tagline {
+      color: #d7e5f7;
+      font-size: 16px;
+      font-weight: 600;
+      margin-top: 8px;
+    }
+
+    .hero-copy {
+      color: var(--muted);
+      max-width: 570px;
+      margin-top: 15px;
+      font-size: 14px;
+    }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 13px;
+      margin-top: 28px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 800;
+      background: linear-gradient(110deg, var(--blue), #0756cb);
+      color: white;
+      box-shadow: 0 8px 28px rgba(40,123,255,.20);
+      transition: .2s;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 32px rgba(0,217,255,.20);
+    }
+
+    .btn.secondary {
+      background: transparent;
+      border: 1px solid var(--cyan);
+      color: var(--cyan);
+      box-shadow: none;
+    }
+
+    /* RECTANGULAR PHOTO */
+
+    .photo-frame {
+      width: 100%;
+      height: 510px;
+      max-width: 475px;
+      justify-self: end;
+      position: relative;
+      overflow: hidden;
+      border-radius: 18px 18px 4px 4px;
+      border: 1px solid rgba(0,217,255,.35);
+      background: linear-gradient(145deg, rgba(40,123,255,.18), rgba(0,217,255,.05));
+      box-shadow: 0 20px 70px rgba(0,0,0,.35), 0 0 45px rgba(0,217,255,.08);
+    }
+
+    .photo-frame::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: 34%;
+      background: linear-gradient(transparent, rgba(5,9,20,.48));
+      pointer-events: none;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    /* GENERAL SECTIONS */
+
+    section {
+      padding: 76px 0;
+      scroll-margin-top: 76px;
+    }
+
+    .section-head {
+      margin-bottom: 30px;
+    }
+
+    .section-head h2 {
+      font: 700 34px "Space Grotesk", sans-serif;
+      margin-top: 7px;
+    }
+
+    .section-head h2 span {
+      color: var(--cyan);
+    }
+
+    .about-text {
+      max-width: 850px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 17px;
+    }
+
+    .card {
+      background: linear-gradient(145deg, rgba(16,29,50,.94), rgba(10,18,33,.94));
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 23px;
+      transition: .25s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(0,217,255,.6);
+    }
+
+    .card h3 {
+      font: 700 18px "Space Grotesk", sans-serif;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .date {
+      display: inline-block;
+      color: var(--cyan);
+      font-size: 12px;
+      font-weight: 700;
+      margin-top: 9px;
+    }
+
+    /* SKILLS */
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 11px;
+    }
+
+    .tag {
+      background: var(--surface);
+      color: #dceaff;
+      border: 1px solid var(--border);
+      padding: 9px 14px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .project-link {
+      display: inline-block;
+      color: var(--cyan);
+      font-size: 13px;
+      font-weight: 800;
+      margin-top: 15px;
+    }
+
+    /* CONTACT */
+
+    .contact {
+      text-align: center;
+    }
+
+    .contact .section-head {
+      margin-bottom: 12px;
+    }
+
+    .contact p {
+      color: var(--muted);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 24px;
+      color: #8191a8;
+      font-size: 12px;
+    }
+
+    /* MOBILE RESPONSIVE */
+
+    @media (max-width: 800px) {
+      .nav {
+        padding: 13px 0;
+        align-items: flex-start;
+      }
+
+      .navlinks {
+        gap: 13px;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+      }
+
+      .navlinks a {
+        font-size: 11px;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        padding-top: 48px;
+      }
+
+      .hero-content {
+        text-align: center;
+      }
+
+      .hero-copy {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .buttons {
+        justify-content: center;
+      }
+
+      .photo-frame {
+        justify-self: center;
+        height: 440px;
+        max-width: 420px;
+      }
+
+      .cards {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .nav {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .navlinks {
+        justify-content: center;
+      }
+
+      .photo-frame {
+        height: 360px;
+      }
+
+      .section-head h2 {
+        font-size: 29px;
+      }
+    }
+    /* BIG PROJECTS CONTAINER */
+
+#projects {
+  background: linear-gradient(145deg, #0c172b, #080f1e);
+  border: 1px solid rgba(0, 217, 255, 0.3);
+  border-radius: 22px;
+  padding: 45px;
+  margin: 40px auto;
+  box-shadow: 0 0 35px rgba(40, 123, 255, 0.08);
 }
-.cursor{
-  color:#287BFF;
-  animation:blink 0.7s infinite;
+
+#projects .card {
+  background: #101d32;
+  border: 1px solid rgba(0, 217, 255, 0.2);
 }
-@keyframes blink{
-  50%{opacity:0;}
+
+#projects .card:hover {
+  border-color: #00d9ff;
+  box-shadow: 0 8px 25px rgba(0, 217, 255, 0.1);
 }
-    .contact{font-size:13px;color:#716b7e;margin:20px 0;overflow-wrap:anywhere}
-    .social{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}
-    .social a,.btn{background:#7656a8;color:white;padding:10px 16px;border-radius:9px;font-size:13px;font-weight:600}
-    .social a:hover,.btn:hover{background:#533782}
-    nav{background:white;border:1px solid #eee9f6;padding:15px 20px;border-radius:15px;display:flex;gap:20px;flex-wrap:wrap;margin-bottom:25px}
-    nav a{font-size:13px;font-weight:600;color:#655b77}
-    nav a:hover{color:#8b64c5}
-    section{background:#fff;border:1px solid #eee9f6;border-radius:20px;padding:30px;margin-bottom:22px;scroll-margin-top:20px}
-    .eyebrow{color:#926dc1;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:2px}
-    h2{font-family:'Playfair Display',serif;font-size:27px;margin:5px 0 18px}
-    p{color:#716b7e;font-size:14px}
-    .intro{font-size:17px;color:#554b68;margin:15px 0}
-    .tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
-    .tags span{background:#f1ebfa;color:#7454a5;padding:8px 13px;border-radius:8px;font-size:12px;font-weight:600}
-    .item{padding:15px 0;border-bottom:1px solid #eeeaf3}
-    .item:last-child{border:0}
-    .item h3{font-size:16px;margin-bottom:4px}
-    .date{font-size:12px;color:#9474bd;font-weight:600}
-    .project{background:#faf9fd;border:1px solid #eee9f6;border-radius:13px;padding:19px;margin-top:14px}
-    .project h3{margin-bottom:8px}
-    .project a{display:inline-block;color:#805bb5;font-size:13px;font-weight:700;margin-top:12px}
-    .footer{text-align:center;padding:20px;color:#91899d;font-size:12px}
-    @media(max-width:800px){.layout{grid-template-columns:1fr;margin:20px auto}aside{position:static}nav{justify-content:center}section{padding:23px}}
+
+@media (max-width: 600px) {
+  #projects {
+    padding: 25px 18px;
+  }
+}
   </style>
 </head>
-<body>
-<div class="layout">
-  <aside>
-    <div class="avatar">VJ</div>
-    <h1>Vanshita Jamgade</h1>
-    <div class="role">
-  <span id="typing"></span><span class="cursor">|</span>
-</div>
-    <p>BCA Student | AI & Data Science Learner</p>
-    <div class="contact">
-      <p>Nagpur, Maharashtra, India</p>
-      <p>jamgadevanshita@gmail.com</p>
-    </div>
-    <div class="social">
-      <a href="https://github.com/jamgadevanshita-del" target="_blank">GitHub</a>
-      <a href="https://linkedin.com/in/vanshita-jamgade-59ba51332" target="_blank">LinkedIn</a>
-    </div>
-  </aside>
 
-  <main>
-    <nav>
+<body>
+
+<header>
+  <div class="container nav">
+    <a class="logo" href="#">V<span>.</span>J</a>
+
+    <nav class="navlinks" aria-label="Main navigation">
       <a href="#about">About</a>
       <a href="#education">Education</a>
       <a href="#skills">Skills</a>
       <a href="#projects">Projects</a>
       <a href="#contact">Contact</a>
     </nav>
+  </div>
+</header>
 
-    <section id="about">
-      <div class="eyebrow">Introduction</div>
-      <h2>About Me</h2>
-      <p class="intro">Hello! I'm Vanshita, a BCA student passionate about data analytics, technology and problem-solving.</p>
-      <p>I am developing my skills in Python, SQL, Excel and Artificial Intelligence. I enjoy exploring data, learning new technologies and building practical projects. I am looking forward to opportunities where I can learn, contribute and grow.</p>
-    </section>
+<main class="container">
 
-    <section id="education">
-      <div class="eyebrow">My Background</div>
-      <h2>Education</h2>
-      <div class="item">
-        <h3>Bachelor of Computer Applications (BCA)</h3>
+  <!-- HERO -->
+  <div class="hero">
+
+    <div class="hero-content">
+      <div class="eyebrow">HELLO, I'M</div>
+
+      <h1>Vanshita<br><span>Jamgade.</span></h1>
+
+      <div class="role">
+        <span id="typing"></span><span class="cursor">|</span>
+      </div>
+
+      <p class="tagline">
+        Aspiring Data Science Student | BCA Student
+      </p>
+
+      <p class="hero-copy">
+        I am passionate about data, technology and problem-solving.
+        Currently building my skills in Python, SQL, Data Analytics
+        and AI/ML through learning and practical projects.
+      </p>
+
+      <div class="buttons">
+        <a class="btn" href="#projects">Explore My Work</a>
+        <a class="btn secondary" href="mailto:jamgadevanshita@gmail.com">Contact Me</a>
+      </div>
+    </div>
+
+    <div class="photo-frame">
+      <img src="profile.png" alt="Portrait of Vanshita Jamgade">
+    </div>
+
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-head">
+      <div class="eyebrow">GET TO KNOW ME</div>
+      <h2>About <span>Me</span></h2>
+    </div>
+
+    <p class="about-text">
+      I'm a Bachelor of Computer Applications student at Sadabai Raisoni
+      Women's College, Nagpur. I am interested in Data Science, Data
+      Analytics and Artificial Intelligence. I enjoy working with data,
+      exploring patterns and developing my technical skills through
+      hands-on projects. My goal is to keep learning and build solutions
+      that create meaningful impact.
+    </p>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <div class="section-head">
+      <div class="eyebrow">MY BACKGROUND</div>
+      <h2>Education & <span>Learning</span></h2>
+    </div>
+
+    <div class="cards">
+      <article class="card">
+        <h3>Bachelor of Computer Applications</h3>
         <p>Sadabai Raisoni Women's College, Nagpur</p>
         <span class="date">2024 – Present</span>
-      </div>
-      <div class="item">
-        <h3>AI & Data Science Programme</h3>
+      </article>
+
+      <article class="card">
+        <h3>AI & Data Science</h3>
         <p>Intellipaat</p>
         <span class="date">Ongoing</span>
-      </div>
-      <div class="item">
+      </article>
+
+      <article class="card">
         <h3>Higher Secondary Education</h3>
         <p>St. Paul Junior College</p>
         <span class="date">2022 – 2024</span>
-      </div>
-    </section>
+      </article>
+    </div>
+  </section>
 
-    <section id="skills">
-      <div class="eyebrow">What I Work With</div>
-      <h2>Skills</h2>
-      <div class="tags">
-        <span>Python</span><span>SQL</span><span>MySQL</span>
-        <span>Microsoft Excel</span><span>Pandas</span><span>NumPy</span>
-        <span>Scikit-learn</span><span>Matplotlib</span>
-        <span>HTML</span><span>CSS</span><span>Jupyter Notebook</span>
-      </div>
-    </section>
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="section-head">
+      <div class="eyebrow">WHAT I WORK WITH</div>
+      <h2>Technical <span>Skills</span></h2>
+    </div>
 
-    <section id="projects">
-      <div class="eyebrow">Selected Work</div>
-      <h2>Projects</h2>
-      <div class="project">
+    <div class="tags">
+      <span class="tag">Python</span>
+      <span class="tag">SQL</span>
+      <span class="tag">MySQL</span>
+      <span class="tag">Microsoft Excel</span>
+      <span class="tag">Pandas</span>
+      <span class="tag">NumPy</span>
+      <span class="tag">Scikit-learn</span>
+      <span class="tag">Matplotlib</span>
+      <span class="tag">HTML</span>
+      <span class="tag">CSS</span>
+      <span class="tag">Jupyter Notebook</span>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="section-head">
+      <div class="eyebrow">SELECTED WORK</div>
+      <h2>Featured <span>Projects</span></h2>
+    </div>
+
+    <div class="cards">
+      <article class="card">
         <h3>Customer Segmentation Analysis</h3>
-        <p>Analyzed customer data using Python and K-Means clustering to identify customer groups based on purchasing behaviour and demographic patterns.</p>
-        <div class="tags"><span>Python</span><span>Pandas</span><span>Scikit-learn</span><span>K-Means</span></div>
-        <a href="https://github.com/jamgadevanshita-del/consumer-behavior-customer-segmentation" target="_blank">View Project →</a>
-      </div>
-      <div class="project">
+        <p>
+          Analyzed customer data using Python and K-Means clustering
+          to identify customer groups based on purchasing behaviour
+          and demographic patterns.
+        </p>
+        <a class="project-link"
+           href="https://github.com/jamgadevanshita-del/consumer-behavior-customer-segmentation"
+           target="_blank" rel="noopener noreferrer">
+          View Project ↗
+        </a>
+      </article>
+
+      <article class="card">
         <h3>Stylish Wardrobe Website</h3>
-        <p>A practice website project created to explore web design and front-end development.</p>
-        <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
-      </div>
-    </section>
+        <p>
+          A practice website project created to explore web design
+          and front-end development.
+        </p>
+        <span class="date">HTML · CSS · JavaScript</span>
+      </article>
 
-    <section id="contact">
-      <div class="eyebrow">Get In Touch</div>
-      <h2>Let's Connect</h2>
-      <p>I'm open to learning opportunities, internships and collaborations in data analytics and technology.</p>
-      <div style="margin-top:20px">
-        <a class="btn" href="mailto:jamgadevanshita@gmail.com">Email Me</a>
-      </div>
-    </section>
+      <article class="card">
+        <h3>Learning & Exploration</h3>
+        <p>
+          Exploring AI, data analysis, databases and practical
+          applications through coursework and hands-on learning.
+        </p>
+      </article>
+    </div>
+  </section>
 
-    <div class="footer">© 2026 Vanshita Jamgade. All rights reserved.</div>
-  </main>
-</div>
-  <script>
-const roles = ["Data Analyst", "Business Analyst", "Data Scientist"];
-let roleIndex = 0;
-let charIndex = 0;
-let deleting = false;
+  <!-- CONTACT -->
+  <section id="contact" class="contact">
+    <div class="section-head">
+      <div class="eyebrow">LET'S CONNECT</div>
+      <h2>Get In <span>Touch</span></h2>
+    </div>
 
-const typing = document.getElementById("typing");
+    <p>Open to internships, learning opportunities and collaborations.</p>
 
-function typeEffect() {
-  const current = roles[roleIndex];
-  typing.textContent = current.substring(0, charIndex);
+    <div class="buttons" style="justify-content:center">
+      <a class="btn" href="mailto:jamgadevanshita@gmail.com">Email Me</a>
 
-  if (!deleting) {
-    charIndex++;
-    if (charIndex > current.length) {
-      deleting = true;
-      setTimeout(typeEffect, 1200);
-      return;
+      <a class="btn secondary"
+         href="https://linkedin.com/in/vanshita-jamgade-59ba51332"
+         target="_blank" rel="noopener noreferrer">
+        LinkedIn
+      </a>
+
+      <a class="btn secondary"
+         href="https://github.com/jamgadevanshita-del"
+         target="_blank" rel="noopener noreferrer">
+        GitHub
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  © 2026 Vanshita Jamgade | Designed with passion.
+</footer>
+
+<!-- TYPING ANIMATION -->
+<script>
+  const roles = [
+    "Data Analyst",
+    "Business Analyst",
+    "Data Scientist"
+  ];
+
+  let roleIndex = 0;
+  let charIndex = 0;
+  let deleting = false;
+
+  const typing = document.getElementById("typing");
+
+  function typeRole() {
+    const current = roles[roleIndex];
+
+    typing.textContent = current.substring(0, charIndex);
+
+    if (!deleting) {
+      charIndex++;
+
+      if (charIndex > current.length) {
+        deleting = true;
+        setTimeout(typeRole, 1200);
+        return;
+      }
+    } else {
+      charIndex--;
+
+      if (charIndex < 0) {
+        deleting = false;
+        charIndex = 0;
+        roleIndex = (roleIndex + 1) % roles.length;
+      }
     }
-  } else {
-    charIndex--;
-    if (charIndex < 0) {
-      deleting = false;
-      charIndex = 0;
-      roleIndex = (roleIndex + 1) % roles.length;
-    }
+
+    setTimeout(typeRole, deleting ? 55 : 100);
   }
 
-  setTimeout(typeEffect, deleting ? 55 : 100);
-}
-
-typeEffect();
+  typeRole();
 </script>
+
 </body>
 </html>
+
