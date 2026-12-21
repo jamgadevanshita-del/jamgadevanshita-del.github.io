@@ -608,26 +608,29 @@
   transform: scale(1.35);
   transform-origin: bottom center;
 }
-    /* FINAL PHOTO SIZE */
+   /* FINAL HERO PHOTO FIX */
+
 .hero-photo {
   width: 100% !important;
   max-width: 550px !important;
-  height: 650px !important;
+  height: 620px !important;
+  justify-self: end !important;
   display: flex !important;
   align-items: flex-end !important;
   justify-content: center !important;
   overflow: visible !important;
+  position: relative !important;
 }
 
 .hero-photo img {
   width: auto !important;
-  height: 700px !important;
-  max-width: none !important;
+  height: 560px !important;
+  max-width: 100% !important;
   object-fit: contain !important;
   object-position: center bottom !important;
   transform: none !important;
-  -webkit-mask-image: none !important;
-  mask-image: none !important;
+  -webkit-mask-image: linear-gradient(to bottom, black 90%, transparent 100%) !important;
+  mask-image: linear-gradient(to bottom, black 90%, transparent 100%) !important;
 }
   </style>
 </head>
