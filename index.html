@@ -590,15 +590,23 @@
   object-fit: contain;
   object-position: center bottom;
 }
-    /* BIG HERO PHOTO */
+   /* BIG HERO PHOTO */
 .hero-photo {
+  width: 100%;
+  max-width: 600px;
+  height: 700px;
+  justify-self: end;
   overflow: visible;
 }
 
 .hero-photo img {
-  transform: scale(2.2);
-  transform-origin: bottom center;
+  width: 100%;
+  max-width: none;
+  height: 100%;
   object-fit: contain;
+  object-position: center bottom;
+  transform: scale(3.2);
+  transform-origin: bottom center;
 }
   </style>
 </head>
